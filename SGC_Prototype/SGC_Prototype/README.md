@@ -1,23 +1,45 @@
-# Sintang Grains Cooperative (SGC) Prototype
+Sintang Grains Cooperative (SGC)
 
-## How to run
-Open `index.html` in any modern browser (double-click it). No install, no server, no backend.
+> Project Description
+The Sintang Grains Cooperative System is a web-based system designed to manage farmer deliveries, grain inventory, and buyer orders.
 
-Login (demo only): username or email `admin` (or `admin@sgc.coop`), password `admin123`.
+> Main Features
+- Farmer Delivery Recording
+- Real-Time Inventory Monitoring
+- Manager Dashboard
+- Monthly Reports
+- Stock-Verified Buyer Order Confirmation
 
-## Screens
-1. **Records Clerk**: type a farmer name or ID (arrow keys + Enter to pick), grain, kg; delivery history search, and **Undo last delivery** to fix a wrong entry (blocked if the grain is already reserved by a confirmed order).
-2. **Manager Dashboard**: KPIs, 7-day deliveries chart, stock share, stock per grain, search by farmer or buyer name, Monthly Report, top farmers, latest deliveries, confirmed buyer orders.
-3. **Buyer Orders**: stock check, blocks overbooking, printable receipt, order history.
+> Technologies Used
+- HTML
+- CSS
+- JavaScript
+- PHP
+- MySQL
 
-## Printing
-Open `index.html` in a normal browser tab. **Print Receipt** (Buyer Orders) and **Print Report** (Manager Dashboard) open the print dialog, where you can also save as PDF.
+> GitHub Repository
+https://github.com/augustinesaavedracampena/SGC-Activity.git
 
-## Data
-No database server. Data is kept in the browser's `localStorage` (keys `sgc7_d`, `sgc7_o`, `sgc7_f`) and starts with sample data: 1,000 farmers (F0001 to F1000), 60 deliveries, 6 orders.
-Stock = total deliveries minus confirmed orders. To reset, clear the site's localStorage.
 
-## Files
-- `index.html`: the whole app (HTML, CSS, and JavaScript in one file).
 
-https://github.com/augustinesaavedracampena/SGC_Prototype.git
+>Analytical Reflection
+
+ Where did the AI initially misunderstand or overcomplicate SGC's business logic?
+
+The AI's first model was more complicated than the interviews needed. It gave the Grain entity both an Available Quantity and a Unit of Measurement, even though the cooperative only talks about kilograms. It also stored the available stock in Grain while saying that stock would be calculated from deliveries and orders. That meant two numbers for the same thing, which is the exact problem the Cooperative Manager complained about: numbers that do not match reality.
+
+It also treated the Inventory Report as a stored record, when a monthly report can simply be built from existing deliveries and orders. When I asked how to make the clerk's counter work faster, the first answer talked about relationships and did not answer the question until I pushed again. After my challenges, the clerk only enters Farmer ID, Grain, and kilograms, and stock is always calculated from the records.
+
+How did collaborating with an AI on schema design differ from drawing static UML or ERD diagrams by hand?
+
+Drawing an ERD by hand makes me decide everything first, and changing it later means redrawing. With the AI, the model was a conversation. I could ask "what happens if the buyer orders more than we have?" and see the rule written out in plain language straight away.
+
+Mistakes appeared quickly, but so did fixes. The weakness was that the AI sounded confident even when its model had a contradiction, so I had to check it against the interviews myself. A hand-drawn diagram forces me to think about each line, while the AI is faster but needs a human to question it.
+
+Building the prototype also tested the design. When the system had 1,000 farmers, a plain ID field was no longer enough, so quick lookup by number or name became necessary. When stock could not be both stored and calculated, I had to choose one.
+
+In the final prototype, a delivery raises stock immediately, an order above the available stock is rejected, and each confirmed order gives the buyer a written receipt, which answers the three stakeholder complaints.
+
+>Conclusion
+
+I would use both next time: the AI to explore quickly, and a diagram to check that the final model makes sense.
